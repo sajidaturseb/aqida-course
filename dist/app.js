@@ -121,7 +121,7 @@
   function groupSections(courseId) {
     return [
       { label: `${courseId} курс`, count: 8 },
-      { label: `Онлайн ${courseId} курс`, count: 10 }
+      
     ];
   }
   function allowedGroups(courseId) {
