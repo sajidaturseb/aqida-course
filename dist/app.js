@@ -236,6 +236,11 @@
       ${assignedGroup ? `<p class="assigned-group"><span>Группа</span><strong>${escapeHtml(assignedGroup)}</strong></p>` : `<label for="studentGroup">Группа</label><select id="studentGroup" required>${groupOptions(activeCourseId, "Выберите группу")}</select>`}
       <label class="book-check"><input id="bookReady" type="checkbox" required><span>Дәреслекнең күрсәтелгән битләре белән эшләдем</span></label>
       <p class="privacy-note">Нәтиҗә, исем һәм группа укытучы журналына җибәрелә.</p><button class="primary" type="submit">Тестны башларга</button></form></div></section>`;
+    const studySteps = app.querySelector(".lesson-study .study-steps");
+    if (studySteps && window.renderAqidaLessonMaterial) {
+      studySteps.insertAdjacentHTML("beforebegin",
+        window.renderAqidaLessonMaterial(lesson.course, lesson.id, ruActive() ? "ru" : "tt"));
+    }
     updateChrome();
     translateUiTree(app);
     document.getElementById("studentForm").addEventListener("submit", (event) => {
