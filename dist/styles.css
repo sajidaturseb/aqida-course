@@ -529,3 +529,16 @@ select, input, .primary, .secondary { min-height: 62px; }
   .aqida-material-source { padding: 17px 18px; }
 }
 
+.aqida-material-more .aqida-definitions article { background: #f5faee; }
+.aqida-preparation { background: #fafbf4; }
+.aqida-preparation > p { margin-bottom: 20px; }
+.aqida-prep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.aqida-prep-grid details { min-width: 0; border: 1px solid #d5e5c8; border-radius: 18px; background: #fffef9; }
+.aqida-prep-grid details[open] { background: #f0f8eb; }
+.aqida-prep-grid summary { display: flex; gap: 14px; align-items: start; padding: 18px; cursor: pointer; font-size: 1.08rem; font-weight: 750; line-height: 1.5; }
+.aqida-prep-grid summary::marker { content: none; }
+.aqida-prep-grid summary > span { flex: none; color: #477146; font-size: .9rem; font-weight: 800; }
+.aqida-prep-grid details p { padding: 0 19px 18px 48px; }
+.aqida-prep-grid details strong { color: #477146; }
+@media (max-width: 740px) { .aqida-prep-grid { grid-template-columns: 1fr; } }
+
