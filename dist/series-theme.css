@@ -1,0 +1,149 @@
+/* Гакыйдә: фисташковая серия для курса и пособия. */
+:root {
+  --ink: #283721;
+  --muted: #59674d;
+  --paper: #fffdf7;
+  --canvas: #f2f6e8;
+  --green: #4b672b;
+  --green-2: #718d3f;
+  --gold: #a9bf69;
+  --gold-soft: #eaf2cf;
+  --line: #d4dfbc;
+  --good: #32664d;
+  --shadow: 0 18px 50px rgba(68, 93, 38, .12);
+}
+
+body {
+  background: radial-gradient(circle at 8% 0, #dceab8 0, transparent 29rem),
+              linear-gradient(145deg, #f2f7e7, #fffdf5 58%, #eaf3d8);
+}
+.brand-mark,
+.guide-brand > span:first-child {
+  color: #fffdf2;
+  background: linear-gradient(145deg, #5f7e31, #9db955);
+}
+.language-switch { background: #fffef9; }
+.language-switch button,
+.brand,
+h1,
+.eyebrow,
+.panel h2,
+.section-heading h2 { color: #405b27; }
+.language-switch button[aria-pressed="true"],
+.course-tab.active,
+.primary { color: #fff; background: #55752d; }
+.course-tab.active { border-color: #55752d; }
+.progress-card { background: linear-gradient(135deg, #597831, #8faa4c); }
+.progress-card .progress-label,
+.progress-card p { color: #f8ffe8; }
+.progress-card .primary { color: #344d21; background: #f6fbdc; }
+.progress-bar { background: linear-gradient(90deg, #a5c65d, #d7e998); }
+.course-module { border-color: var(--line); }
+.course-module:nth-child(3n + 1),
+.study-step:nth-child(3n + 1) { background: #f4f8e9; }
+.course-module:nth-child(3n + 2),
+.study-step:nth-child(3n + 2) { background: #fffbee; }
+.course-module:nth-child(3n),
+.study-step:nth-child(3n) { background: #eef5e0; }
+.course-lesson:hover,
+.course-lesson.completed,
+.option.selected,
+.assigned-group { background: #eaf3d5; }
+.course-lesson.attempted { background: #fff5db; }
+.study-step { border-color: var(--line); }
+.book-step { border-color: #d6dfa9; background: #faffeb; }
+
+/* Одинаковая гамма в учебных материалах обоих форматов. */
+.aqida-material { border-color: #cfddb0; background: #fffdf7; box-shadow: 0 18px 45px #344c2017; }
+.aqida-material-opening,
+.guide-reading .aqida-material-opening {
+  color: #304720;
+  background: linear-gradient(130deg, #dcebb7, #f9fce9 82%);
+  border-color: #d2e0b7;
+}
+.aqida-material-kicker,
+.aqida-definitions article > span,
+.aqida-prep-grid summary > span,
+.aqida-prep-grid details strong { color: #53752c; }
+.aqida-material h2,
+.aqida-path strong { color: #354e25; }
+.aqida-material-section { border-color: #e0e8cd; }
+.aqida-definitions article,
+.aqida-material-more .aqida-definitions article { border-color: #d8e4c1; background: #f5f9e9; }
+.aqida-definitions article:nth-child(2) { border-color: #d7e3b8; background: #eef5d8; }
+.aqida-definitions article:nth-child(3) { background: #fbfce9; }
+.aqida-goals li { border-color: #d8e3be; background: #fffdf4; }
+.aqida-goals li:nth-child(3n + 2) { background: #f1f7e2; }
+.aqida-goals li::before,
+.aqida-goals li:nth-child(3n + 2)::before,
+.aqida-goals li:nth-child(3n)::before { background: #688938; }
+.aqida-path-section,
+.aqida-preparation,
+.guide-reading .aqida-preparation { background: #f3f8e9; }
+.aqida-path li,
+.aqida-prep-grid details { border-color: #d6e1bb; background: #fffef8; }
+.aqida-prep-grid details[open],
+.guide-reading .aqida-prep-grid details[open] { background: #edf5dc; }
+.aqida-reflection,
+.guide-reading .aqida-reflection { background: #f7fae6; }
+.aqida-reflection summary { border-color: #8ba457; color: #3f5926; }
+.aqida-reflection details p { border-color: #94ad59; }
+.aqida-material-source { color: #647359; background: #f8f9f0; }
+
+/* Обложка и навигация электронного пособия. */
+.guide-body {
+  color: #304327;
+  background: radial-gradient(circle at 5% 5%, #e3efc9 0, transparent 32rem),
+              radial-gradient(circle at 95% 20%, #f8f6dc 0, transparent 36rem), #f5f8ef;
+}
+.guide-brand { color: #3b5a29; }
+.guide-cover {
+  color: #fffbed;
+  background: radial-gradient(circle at 83% 22%, #799d49 0, transparent 36%),
+              linear-gradient(125deg, #354d25, #527333 67%, #658742);
+  box-shadow: 0 18px 55px #4e68252c;
+}
+.guide-cover::after { border-color: #d2e29775; }
+.guide-overline { color: #e3efb6; }
+.guide-cover h1,
+.guide-cover-subtitle,
+.guide-cover-count { color: #fffbed; }
+.guide-cover-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(112px, 16vw, 178px);
+  height: clamp(112px, 16vw, 178px);
+  border: 3px solid #d5e994;
+  border-radius: 30px;
+  background: #d5e99426;
+  color: #f5fbdc;
+  font: 800 clamp(3.2rem, 7vw, 5.2rem)/1 Georgia, serif;
+  letter-spacing: -.08em;
+  box-shadow: 0 10px 24px #223a1d33;
+}
+.guide-index,
+.guide-reading { border-color: #d9e4c4; box-shadow: 0 12px 32px #40592312; }
+.guide-index { border-top-color: #9cba54; }
+.guide-reading { border-top-color: #789b43; }
+.guide-eyebrow { color: #607b3f; }
+.guide-course-tabs button { border-color: #d3e0b7; background: #f5fae9; color: #4c6a2f; }
+.guide-course-tabs button:nth-child(2) { border-color: #d5e3b7; background: #eef5db; color: #4c6a2f; }
+.guide-course-tabs button[aria-current="true"],
+.guide-course-tabs button:nth-child(2)[aria-current="true"] { border-color: #59792e; background: #59792e; color: #fff; }
+.guide-module,
+.guide-chapter-position { color: #49652c; background: #eaf2d2; }
+.guide-index-list button { color: #344e27; }
+.guide-index-list button:hover,
+.guide-index-list button[aria-current="page"],
+.guide-index-list button:nth-child(4n)[aria-current="page"] { background: #ebf4d8; }
+.guide-index-list button[aria-current="page"] { box-shadow: inset 3px 0 #6f9340; }
+.guide-index-list button:nth-child(4n) { background: #fafbf1; }
+.guide-chapter-source,
+.guide-footer { color: #65775b; }
+.guide-reading .aqida-material-section:nth-of-type(4n + 2) { background: #f8fbee; }
+.guide-reading .aqida-remember { background: #f0f7e3; }
+.guide-reading .aqida-prep-grid details:nth-child(3n + 2) { border-color: #d5e0b4; background: #f8fbea; }
+.guide-reading .aqida-prep-grid details:nth-child(3n) { border-color: #d0dfb8; background: #f3f8e8; }
+.guide-pagination button { border-color: #59792e; color: #4a6828; }
+.guide-pagination button:last-child { color: #fff; background: #59792e; }
