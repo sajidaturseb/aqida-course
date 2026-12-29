@@ -108,6 +108,11 @@
 .guide-body[data-view="list"] .guide-cover,
 .guide-body[data-view="lesson"] .guide-cover,
 .guide-body[data-view="lesson"] .guide-index { display: none; }
+.guide-body[data-view="list"] .guide-index {
+  width: 100%; max-height: none; overflow: visible;
+  padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
 @media (max-width: 620px) {
   .guide-topbar, .guide-main { width: calc(100% - 24px); }
   .guide-topbar { gap: 8px; }
