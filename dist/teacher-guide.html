@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=aqida-all-lessons-20261211">
-  <link rel="stylesheet" href="teacher-guide.css?v=20261211-colors">
+  <link rel="stylesheet" href="teacher-guide.css?v=20261229-navigation">
   <link rel="stylesheet" href="series-theme.css?v=pistachio-20261214">
 </head>
 <body class="guide-body">
@@ -46,16 +46,19 @@
     <div class="guide-layout">
       <nav class="guide-index" aria-labelledby="contentsTitle">
         <div class="guide-index-header"><p class="guide-eyebrow" id="guideIndexEyebrow">Дәресләр буенча йөрү</p><h2 id="contentsTitle">Эчтәлек</h2></div>
-        <div class="guide-course-tabs" id="courseTabs"></div>
+        <button type="button" class="guide-back" id="backToCourses"></button>
+        <div class="guide-course-pick" id="coursePicker"></div>
         <div class="guide-index-list" id="lessonIndex"></div>
       </nav>
       <section class="guide-reading" aria-labelledby="chapterTitle">
+        <button type="button" class="guide-back" data-back-to-lessons></button>
         <div class="guide-chapter-header">
           <div><p class="guide-eyebrow" id="chapterKicker"></p><h2 id="chapterTitle"></h2><p class="guide-chapter-source" id="chapterSource"></p></div>
           <p class="guide-chapter-position" id="chapterPosition"></p>
         </div>
         <div id="chapterContent"></div>
         <nav class="guide-pagination" aria-label="Дәресләр арасында күчү"><button type="button" id="previousLesson"></button><button type="button" id="nextLesson"></button></nav>
+        <button type="button" class="guide-back guide-back-bottom" data-back-to-lessons></button>
       </section>
     </div>
   </main>
@@ -75,6 +78,6 @@
   <script src="lesson-expansions-3a.js?v=aqida-all-lessons-20261211"></script>
   <script src="lesson-expansions-3b.js?v=aqida-all-lessons-20261211"></script>
   <script src="lesson-material-more.js?v=aqida-all-lessons-20261211"></script>
-  <script src="teacher-guide.js?v=20261211"></script>
+  <script src="teacher-guide.js?v=20261229-navigation"></script>
 </body>
 </html>
