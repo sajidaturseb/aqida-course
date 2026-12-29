@@ -60,6 +60,7 @@
 .guide-index-header h2 { margin: 8px 0 24px; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.2; }
 .guide-eyebrow, .guide-overline, .guide-footer { font-size: 16px; }
 .guide-course-pick, .guide-index-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.guide-index-list { max-height: none; overflow: visible; }
 .guide-course-card, .guide-index-list button {
   width: 100%; min-height: 84px; margin: 0; padding: 18px 22px;
   display: grid; grid-template-columns: 52px minmax(0, 1fr) 24px;
