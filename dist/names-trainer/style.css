@@ -101,6 +101,15 @@ button:focus-visible { outline: 3px solid #bc654f; outline-offset: 3px; }
 .bead-board { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 13px 10px; max-width: 390px; margin: 25px auto; padding: 24px 20px; border: 1px solid #b9d1c1; border-radius: 25px; background: linear-gradient(90deg, transparent 16%, #b7a074 16.3%, transparent 16.6%, transparent 50%, #b7a074 50.3%, transparent 50.6%, transparent 83%, #b7a074 83.3%, transparent 83.6%), #eef6ee; }
 .bead { position: relative; width: 56px; height: 56px; border: 3px solid #b88951; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #f8dfaf, #c38d51 70%); color: #382c1e; font-size: 18px; font-weight: 900; box-shadow: 0 3px 6px #5b492d3d; }
 .bead[aria-pressed="true"] { border-color: #104d49; background: radial-gradient(circle at 30% 25%, #70b49b, #17665a 75%); color: #fff; box-shadow: 0 0 0 4px #b6d9c3; }
+.bead-detail { grid-column: 1 / -1; width: 100%; min-width: 0; margin: 0 0 8px; padding: 18px; border: 2px solid #d5ab70; border-radius: 19px; background: linear-gradient(155deg, #fffdfa, #f1f8f0); box-shadow: 0 9px 22px #35584526; text-align: center; }
+.bead-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bead-close { display: grid; place-items: center; width: 45px; height: 45px; flex: none; border: 1px solid #bdd4c6; border-radius: 50%; background: #fff; color: var(--deep); font-size: 30px; line-height: 1; }
+.bead-detail-arabic { margin-top: 8px; color: var(--green); font: 600 65px/1.35 "Noto Naskh Arabic", "Traditional Arabic", "Arabic Typesetting", serif; }
+.bead-detail h2 { margin: 0 0 15px; font-size: 27px; line-height: 1.25; overflow-wrap: anywhere; }
+.bead-detail .meaning-button { width: 100%; min-height: 53px; font-size: 19px; }
+.bead-detail .meaning-panel { margin-top: 16px; padding: 17px; }
+.bead-detail .meaning-panel h3 { margin: 0 0 6px; font-size: 19px; }
+.bead-detail .meaning-panel p { font-size: 20px; }
 .review-groups, .review-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 13px 0; }
 .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
 .review-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 130px; padding: 11px 6px; border: 1px solid #cadacd; border-radius: 15px; color: var(--deep); text-align: center; }
@@ -156,4 +165,8 @@ button:focus-visible { outline: 3px solid #bc654f; outline-offset: 3px; }
   .review-card { min-height: 120px; padding: 7px 3px; border-radius: 11px; }
   .review-name { font-size: 16px; }
   .review-arabic { font-size: 27px; }
+  .bead-board { padding: 18px 12px; }
+  .bead-detail { padding: 15px 12px; }
+  .bead-detail-arabic { font-size: 61px; }
+  .bead-detail h2 { font-size: 24px; }
 }

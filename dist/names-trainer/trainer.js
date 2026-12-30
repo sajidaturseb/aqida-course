@@ -29,12 +29,13 @@
       five: "По пять имён",
       beads: "Чётки · по 33 имени",
       fiveHint: "Пять имён расположены по кругу. Нажмите на имя, чтобы увидеть его крупно.",
-      beadsHint: "В каждом блоке 33 бусины. Нажмите на бусину или переходите к следующему имени.",
+      beadsHint: "Нажмите на бусину: имя откроется прямо под ней. Нажмите ещё раз, чтобы свернуть.",
       previousGroup: "Предыдущая группа",
       nextGroup: "Следующая группа",
       group: "Группа",
       block: "Блок",
       nextName: "Следующее имя",
+      closeName: "Свернуть",
       reviewLead: "Сначала вспомните скрытые имена самостоятельно, затем откройте их касанием.",
       reviewHint: "33 имени расположены по три в строке. В каждом следующем варианте пропусков больше.",
       variant: "Вариант",
@@ -58,12 +59,13 @@
       five: "Бишәр исем",
       beads: "Тәсбих · 33 әр исем",
       fiveHint: "Биш исем түгәрәк буенча урнашкан. Исемгә баскач, ул эре итеп күренә.",
-      beadsHint: "Һәр бүлектә 33 төймә бар. Берсенә басыгыз яки чираттагы исемгә күчегез.",
+      beadsHint: "Төймәгә басыгыз: исем аның астында ачыла. Ябу өчен шул төймәгә кабат басыгыз.",
       previousGroup: "Алдагы төркем",
       nextGroup: "Киләсе төркем",
       group: "Төркем",
       block: "Бүлек",
       nextName: "Киләсе исем",
+      closeName: "Ябарга",
       reviewLead: "Башта яшерелгән исемнәрне үзегез искә төшерегез, аннары басып карагыз.",
       reviewHint: "33 исем бер рәттә өчәр итеп урнашкан. Һәр киләсе вариантта күбрәк исем яшерелгән.",
       variant: "Вариант",
@@ -87,6 +89,7 @@
     fiveGroup: 0,
     beadGroup: 0,
     learnSelected: 1,
+    beadOpen: false,
     learnMeaningVisible: false,
     reviewGroup: 0,
     reviewLevel: 0,
@@ -162,6 +165,18 @@
       '<button class="next-name" data-action="next-name" ' + (item.number === groupEnd ? 'disabled' : '') + '>' + text.nextName + ' →</button></article>';
   }
 
+  function beadDetail(item) {
+    const text = t();
+    return '<article class="bead-detail" id="bead-detail" aria-live="polite">' +
+      '<div class="bead-detail-head"><span class="detail-number">' + text.nameNumber + item.number + '</span>' +
+      '<button class="bead-close" data-action="bead-close" aria-label="' + text.closeName + '">×</button></div>' +
+      '<div class="bead-detail-arabic" lang="ar" dir="rtl">' + escapeHtml(item.ar) + '</div>' +
+      '<h2>' + nameOf(item) + '</h2>' +
+      '<button class="meaning-button" data-action="learn-meaning" aria-expanded="' + state.learnMeaningVisible + '">' + text.meaning + '</button>' +
+      (state.learnMeaningVisible ? '<section class="meaning-panel" aria-live="polite"><h3>' + text.meaning + '</h3><p>' + meaningOf(item) + '</p></section>' : '') +
+      '</article>';
+  }
+
   function learnScreen() {
     const text = t();
     const five = state.method === "five";
@@ -176,18 +191,22 @@
       '<button data-action="method" data-value="five" aria-pressed="' + five + '">' + text.five + '</button>' +
       '<button data-action="method" data-value="beads" aria-pressed="' + !five + '">' + text.beads + '</button></div>' +
       '<p class="training-hint">' + (five ? text.fiveHint : text.beadsHint) + '</p>' +
-      groupControls(group, five ? 20 : 3, groupSize, five ? text.group : text.block) +
-      learnPanel(selected, last);
+      groupControls(group, five ? 20 : 3, groupSize, five ? text.group : text.block);
     if (five) {
-      markup += '<div class="five-wheel" aria-label="' + text.five + '">' + items.map((item, index) =>
+      markup += learnPanel(selected, last) +
+        '<div class="five-wheel" aria-label="' + text.five + '">' + items.map((item, index) =>
         '<button class="petal petal-' + index + '" data-action="learn-select" data-id="' + item.number + '" aria-pressed="' +
         (item.number === selected.number) + '"><span>' + item.number + '</span>' + nameOf(item) + '</button>'
       ).join("") + '<div class="wheel-center" aria-hidden="true">✦</div></div>';
     } else {
-      markup += '<div class="bead-board" aria-label="' + text.beads + '">' + items.map(item =>
-        '<button class="bead" data-action="learn-select" data-id="' + item.number + '" aria-label="' + text.nameNumber + item.number + ': ' +
-        nameOf(item) + '" aria-pressed="' + (item.number === selected.number) + '">' + item.number + '</button>'
-      ).join("") + '</div>';
+      markup += '<div class="bead-board" aria-label="' + text.beads + '">' + items.map((item, index) => {
+        const open = state.beadOpen && item.number === selected.number;
+        const selectedRowEnd = state.beadOpen && index % 3 === 2 &&
+          Math.floor(index / 3) === Math.floor((selected.number - first) / 3);
+        return '<button class="bead" data-action="learn-select" data-id="' + item.number + '" aria-label="' + text.nameNumber +
+          item.number + ': ' + nameOf(item) + '" aria-pressed="' + open + '" aria-expanded="' + open + '">' + item.number + '</button>' +
+          (selectedRowEnd ? beadDetail(selected) : '');
+      }).join("") + '</div>';
     }
     return markup + '</main>';
   }
@@ -235,6 +254,17 @@
     document.getElementById("learn-name").scrollIntoView({ block: "start" });
   }
 
+  function toggleBead(number, button) {
+    const before = button.getBoundingClientRect().top;
+    state.beadOpen = !(state.beadOpen && state.learnSelected === number);
+    state.learnSelected = number;
+    state.learnMeaningVisible = false;
+    render();
+    const bead = root.querySelector('.bead[data-id="' + number + '"]');
+    window.scrollBy(0, bead.getBoundingClientRect().top - before);
+    if (state.beadOpen) document.getElementById("bead-detail").scrollIntoView({ block: "nearest" });
+  }
+
   root.addEventListener("click", event => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
@@ -263,6 +293,9 @@
       else state.learnMeaningVisible = !state.learnMeaningVisible;
       render();
       window.scrollTo(0, oldScroll);
+      if (action === "learn-meaning" && state.method === "beads" && state.learnMeaningVisible) {
+        root.querySelector(".bead-detail .meaning-panel").scrollIntoView({ block: "nearest" });
+      }
     } else if (action === "back") {
       state.detail = null;
       state.meaningVisible = false;
@@ -271,19 +304,25 @@
     } else if (action === "method") {
       state.method = value;
       state.learnSelected = (value === "five" ? state.fiveGroup * 5 : state.beadGroup * 33) + 1;
+      state.beadOpen = false;
       state.learnMeaningVisible = false;
       render();
     } else if (action === "previous-group" || action === "next-group") {
       const key = state.method === "five" ? "fiveGroup" : "beadGroup";
       state[key] += action === "next-group" ? 1 : -1;
       state.learnSelected = state[key] * (state.method === "five" ? 5 : 33) + 1;
+      state.beadOpen = false;
       state.learnMeaningVisible = false;
       render();
       document.querySelector(".group-control").scrollIntoView({ block: "start" });
     } else if (action === "learn-select") {
-      showLearnSelection(Number(button.dataset.id));
+      if (state.method === "beads") toggleBead(Number(button.dataset.id), button);
+      else showLearnSelection(Number(button.dataset.id));
     } else if (action === "next-name") {
       showLearnSelection(state.learnSelected + 1);
+    } else if (action === "bead-close") {
+      const bead = root.querySelector('.bead[data-id="' + state.learnSelected + '"]');
+      toggleBead(state.learnSelected, bead);
     } else if (action === "review-group" || action === "review-level") {
       if (action === "review-group") state.reviewGroup = Number(value);
       else state.reviewLevel = Number(value);
